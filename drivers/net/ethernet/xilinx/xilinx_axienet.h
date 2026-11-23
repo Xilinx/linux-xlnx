@@ -965,8 +965,9 @@ struct skbuf_dma_descriptor {
  * @stats_lock: Lock for @hw_stats_seqcount
  * @stats_work: Work for reading the hardware statistics counters often enough
  *              to catch overflows.
- * @stopping:   Set when @dma_err_task shouldn't do anything because we are
- *              about to stop the device.
+ * @stopping:   Set when we are about to stop the device: makes @dma_err_task
+ *              a no-op (legacy DMA path) and fences RX descriptor
+ *              resubmission in axienet_dma_rx_cb() (dmaengine path).
  * @dma_err_tasklet: Tasklet structure to process Axi DMA errors
  * @mcdma_regs:        Base address for the aximcdma device address space
  * @num_tx_queues: Total number of Tx DMA queues
@@ -1042,6 +1043,7 @@ struct skbuf_dma_descriptor {
  * @assigned_rx_port: Ports assigned to GRO Queue.
  * @gt_reset_done: GT Reset Status
  * @use_gt_gpio: flag to check GT gpio enabled
+ * @rx_submit_lock: Protects RX ring resubmission vs teardown in dmaengine path.
  */
 struct axienet_local {
 	struct net_device *ndev;
@@ -1167,6 +1169,7 @@ struct axienet_local {
 	u16 assigned_rx_port[XAE_MAX_QUEUES];
 	bool gt_reset_done;
 	bool use_gt_gpio;
+	spinlock_t rx_submit_lock;
 };
 
 /**
