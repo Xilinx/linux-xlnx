@@ -28819,7 +28819,9 @@ M:	Sai Krishna Potthuri <sai.krishna.potthuri@amd.com>
 M:	Ajay Neeli <ajay.neeli@amd.com>
 S:	Maintained
 F:	Documentation/devicetree/bindings/ufs/amd,versal2-ufs.yaml
+F:	drivers/firmware/xilinx/zynqmp-ufs.c
 F:	drivers/ufs/host/ufs-amd-versal2.c
+F:	include/linux/firmware/xlnx-zynqmp-ufs.h
 
 UNIVERSAL FLASH STORAGE HOST CONTROLLER DRIVER DWC HOOKS
 M:	Pedro Sousa <pedrom.sousa@synopsys.com>
