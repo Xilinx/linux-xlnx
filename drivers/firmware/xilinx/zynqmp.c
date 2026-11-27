@@ -488,9 +488,6 @@ int zynqmp_pm_invoke_fn(u32 pm_api_id, u32 *ret_payload, u32 num_args, ...)
 			  smc_arg[4], smc_arg[5], smc_arg[6], smc_arg[7]);
 }
 
-static u32 pm_api_version;
-static u32 pm_tz_version;
-
 int zynqmp_pm_register_sgi(u32 sgi_num, u32 reset)
 {
 	int ret;
@@ -512,6 +509,7 @@ int zynqmp_pm_register_sgi(u32 sgi_num, u32 reset)
 int zynqmp_pm_get_api_version(u32 *version)
 {
 	u32 ret_payload[PAYLOAD_ARG_CNT];
+	static u32 pm_api_version;
 	int ret;
 
 	if (!version)
@@ -524,6 +522,8 @@ int zynqmp_pm_get_api_version(u32 *version)
 	}
 	ret = zynqmp_pm_invoke_fn(PM_GET_API_VERSION, ret_payload, 0);
 	*version = ret_payload[1];
+	if (!ret)
+		pm_api_version = ret_payload[1];
 
 	return ret;
 }
@@ -616,11 +616,6 @@ static int zynqmp_pm_get_trustzone_version(u32 *version)
 	if (!version)
 		return -EINVAL;
 
-	/* Check is PM trustzone version already verified */
-	if (pm_tz_version > 0) {
-		*version = pm_tz_version;
-		return 0;
-	}
 	ret = zynqmp_pm_invoke_fn(PM_GET_TRUSTZONE_VERSION, ret_payload, 0);
 	*version = ret_payload[1];
 
@@ -2178,9 +2173,9 @@ static int zynqmp_clear_pm_state(struct device *dev)
 
 static int zynqmp_firmware_probe(struct platform_device *pdev)
 {
+	u32 pm_api_version, pm_family_code, pm_tz_version;
 	struct device *dev = &pdev->dev;
 	struct zynqmp_devinfo *devinfo;
-	u32 pm_family_code;
 	int ret;
 
 	ret = get_set_conduit_method(dev->of_node);
