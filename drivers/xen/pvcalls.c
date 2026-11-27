@@ -25,13 +25,13 @@
 #include "pvcalls-front.h"
 
 static int
-pvcalls_bind(struct socket *sock, struct sockaddr *addr, int addr_len)
+pvcalls_bind(struct socket *sock, struct sockaddr_unsized *addr, int addr_len)
 {
 	int ret;
 	ret = pvcalls_front_socket(sock);
 	if (ret < 0)
 		return ret;
-	return pvcalls_front_bind(sock, addr, addr_len);
+	return pvcalls_front_bind(sock, (struct sockaddr *)addr, addr_len);
 }
 
 static int pvcalls_stream_connect(struct socket *sock, struct sockaddr *addr,
