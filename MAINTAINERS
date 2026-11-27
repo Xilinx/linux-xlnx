@@ -30700,7 +30700,9 @@ XILINX FPGA AND PDI FIRMWARE DRIVER
 M:	Aravind Thokala <Aravind.Thokala@amd.com>
 L:	git@amd.com
 S:	Maintained
+F:	drivers/firmware/xilinx/zynqmp-fpga.c
 F:	drivers/firmware/xilinx/zynqmp-pdi.c
+F:	include/linux/firmware/xlnx-zynqmp-fpga.h
 F:	include/linux/firmware/xlnx-zynqmp-pdi.h
 
 XILINX GPIO DRIVER
