@@ -30690,6 +30690,15 @@ S:	Maintained
 F:	Documentation/devicetree/bindings/net/can/xilinx,can.yaml
 F:	drivers/net/can/xilinx_can.c
 
+XILINX CRYPTO AND NVM FIRMWARE DRIVER
+M:	Harsh Jain <h.jain@amd.com>
+L:	git@amd.com
+S:	Maintained
+F:	drivers/firmware/xilinx/zynqmp-crypto.c
+F:	drivers/firmware/xilinx/zynqmp-nvm.c
+F:	include/linux/firmware/xlnx-zynqmp-crypto.h
+F:	include/linux/firmware/xlnx-zynqmp-nvm.h
+
 XILINX EVENT MANAGEMENT DRIVER
 M:	Michal Simek <michal.simek@amd.com>
 S:	Maintained
