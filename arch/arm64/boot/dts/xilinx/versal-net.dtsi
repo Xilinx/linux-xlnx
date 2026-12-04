@@ -940,7 +940,6 @@
 			interrupts = <0 182 4>;
 			cdns,fifo-depth = <256>;
 			cdns,fifo-width = <4>;
-			cdns,is-dma = <1>; /* u-boot specific */
 			cdns,trigger-address = <0xc0000000>;
 		};
 
